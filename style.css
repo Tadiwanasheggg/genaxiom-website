@@ -829,3 +829,114 @@ h1 span,
     letter-spacing: 1px;
   }
 }
+
+/* Mobile header spacing and alignment fix */
+@media (max-width: 650px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 76px;
+    padding: 7px 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    width: fit-content;
+    order: 1;
+  }
+
+  .brand-logo {
+    padding: 2px 5px;
+  }
+
+  .brand-symbol {
+    width: 36px;
+    height: 31px;
+  }
+
+  .brand-wordmark {
+    font-size: 16px;
+  }
+
+  .brand-subtitle {
+    font-size: 5px;
+    letter-spacing: .7px;
+  }
+
+  .menu-toggle {
+    order: 2;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .header-whatsapp {
+    order: 3;
+    white-space: nowrap;
+    justify-self: end;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .main-nav {
+    top: 100%;
+  }
+}
+
+/* Mobile navigation icon styling */
+.menu-toggle {
+  color: var(--yellow);
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+}
+
+.menu-toggle .icon-menu,
+.menu-toggle .icon-close {
+  width: 24px;
+  height: 24px;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px auto;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    justify-self: center;
+  }
+
+  .header-whatsapp {
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .main-nav {
+    top: 100%;
+    z-index: 1000;
+  }
+}
