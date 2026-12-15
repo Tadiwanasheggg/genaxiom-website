@@ -3,243 +3,569 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0D1F3A">
-  <meta name="description" content="GenAxiom Network connects youth to enterprise through skills, agriculture, construction, marketing and employment opportunities across Zimbabwe.">
+  <meta name="theme-color" content="#0B1F4A">
   <title>GenAxiom Network | Connecting Youth to Enterprise</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="GenAxiom Network connects young people to skills, business, agriculture, employment and enterprise opportunities across Zimbabwe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --navy:#0B1F4A;
+      --navy2:#0A193D;
+      --yellow:#FFB800;
+      --yellow2:#FFC92E;
+      --ink:#1E2A44;
+      --muted:#64748B;
+      --light:#F8FAFC;
+      --green:#25D366;
+    }
+
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:'Inter',sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    .wrap { width:min(1180px,92%); margin:0 auto; }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--navy);
+      border-bottom:3px solid var(--yellow);
+    }
+
+    .nav {
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px;
+    }
+
+    .logo { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .logo svg { width:44px; height:44px; flex-shrink:0; }
+    .logo-main { color:#fff; font-size:24px; font-weight:900; letter-spacing:-.7px; line-height:1; }
+    .logo-main .accent { color:var(--yellow); }
+    .logo-sub { color:#CBD5E1; font-size:8px; font-weight:700; letter-spacing:3px; margin-top:4px; }
+
+    .menu { display:flex; align-items:center; gap:25px; }
+    .menu > a:not(.btn) { color:#E2E8F0; font-size:14px; font-weight:600; }
+    .menu > a:not(.btn):hover { color:var(--yellow); }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      padding:13px 22px;
+      border-radius:9px;
+      font-size:14px;
+      font-weight:800;
+      transition:background .2s, transform .2s;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-yellow { background:var(--yellow); color:#111827; }
+    .btn-yellow:hover { background:var(--yellow2); }
+    .btn-outline { border:1px solid rgba(255,255,255,.4); color:#fff; }
+    .btn-outline:hover { border-color:var(--yellow); color:var(--yellow); }
+    .btn-green { background:var(--green); color:#fff; }
+
+    .burger {
+      display:none;
+      width:44px;
+      height:44px;
+      align-items:center;
+      justify-content:center;
+      color:var(--yellow);
+      background:transparent;
+      border:0;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .burger svg { width:25px; height:25px; }
+    .icon-close { display:none; }
+    .burger[aria-expanded="true"] .icon-menu { display:none; }
+    .burger[aria-expanded="true"] .icon-close { display:block; }
+
+    .hero {
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(ellipse at 85% 15%,rgba(255,184,0,.13),transparent 34%),
+        radial-gradient(ellipse at 10% 90%,#162E66 0%,transparent 48%),
+        linear-gradient(120deg,var(--navy2),var(--navy));
+      color:#fff;
+      padding:82px 0 76px;
+      text-align:center;
+    }
+    .hero-mark { width:76px; height:76px; margin:0 auto 17px; display:block; }
+    .eyebrow { color:var(--yellow); letter-spacing:4px; font-size:12px; font-weight:900; }
+    .hero h1 { margin:17px 0; font-size:clamp(38px,6vw,60px); line-height:1.06; font-weight:900; letter-spacing:-2px; }
+    .hero h1 span { color:var(--yellow); }
+    .hero-copy { max-width:680px; margin:0 auto; color:#CBD5E1; font-size:18px; }
+    .hero-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:13px; margin-top:30px; }
+
+    .hero-points {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:38px;
+    }
+    .hero-point {
+      padding:10px 17px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      border-radius:30px;
+      color:#E2E8F0;
+      font-size:13px;
+      font-weight:700;
+    }
+    .hero-point span { color:var(--yellow); margin-right:6px; }
+
+    section { padding:76px 0; }
+    .kicker { color:#A66D00; font-size:12px; font-weight:900; letter-spacing:3px; }
+    h2 { color:var(--navy); font-size:clamp(29px,4vw,38px); line-height:1.15; letter-spacing:-1px; margin:10px 0 15px; }
+    .lead { max-width:740px; color:#526078; font-size:16px; }
+    .center { text-align:center; }
+    .center .lead { margin-left:auto; margin-right:auto; }
+
+    .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:34px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:34px; }
+    .card {
+      padding:25px;
+      background:#fff;
+      border:1px solid #E7ECF3;
+      border-radius:15px;
+      box-shadow:0 7px 24px rgba(11,31,74,.055);
+    }
+    .card-icon {
+      width:50px;
+      height:50px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      background:#FFF3D6;
+      color:#805500;
+      font-size:23px;
+      margin-bottom:16px;
+    }
+    .card h3 { color:var(--navy); font-size:18px; margin-bottom:8px; }
+    .card p { color:#59677D; font-size:14px; }
+    .grey { background:var(--light); }
+
+    .market-card { padding:27px; }
+    .market-tag {
+      display:inline-block;
+      margin-bottom:13px;
+      padding:5px 10px;
+      border-radius:30px;
+      background:#FFF3D6;
+      color:#805500;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+    .market-card .card-icon { margin-bottom:13px; }
+    .market-card .btn { width:100%; margin-top:19px; }
+
+    .model-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:13px; margin-top:36px; }
+    .model-step {
+      padding:23px 14px;
+      text-align:center;
+      border:1px solid #E7ECF3;
+      border-radius:14px;
+      background:#fff;
+    }
+    .model-number {
+      width:43px;
+      height:43px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 13px;
+      border-radius:50%;
+      background:var(--yellow);
+      color:#111;
+      font-size:18px;
+      font-weight:900;
+    }
+    .model-step h3 { color:var(--navy); font-size:15px; }
+    .model-step p { margin-top:6px; color:#64748B; font-size:12px; }
+
+    .callout {
+      padding:65px 20px;
+      text-align:center;
+      background:#FFF8E8;
+    }
+    .callout .lead { margin:0 auto 25px; }
+    .callout .btn { font-size:16px; padding:15px 27px; }
+
+    footer { background:var(--navy); color:#CBD5E1; padding:52px 0 22px; }
+    .foot { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; }
+    footer h4 { margin-bottom:13px; color:#fff; font-size:15px; }
+    footer p { max-width:310px; color:#CBD5E1; font-size:13px; }
+    footer a:not(.logo) { display:block; padding:4px 0; color:#CBD5E1; font-size:13px; }
+    footer a:hover { color:var(--yellow); }
+    .footer-logo { margin-bottom:14px; }
+    .copy { margin-top:34px; padding-top:18px; border-top:1px solid rgba(255,255,255,.13); text-align:center; color:#94A3B8; font-size:12px; }
+
+    @media(max-width:950px) {
+      .menu { gap:15px; }
+      .menu > a:not(.btn) { font-size:13px; }
+      .grid4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .model-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .foot { grid-template-columns:2fr 1fr 1fr; }
+      .foot > div:last-child { grid-column:2 / 4; }
+    }
+
+    @media(max-width:720px) {
+      html { scroll-padding-top:76px; }
+      .nav { min-height:70px; gap:10px; }
+      .logo svg { width:39px; height:39px; }
+      .logo-main { font-size:21px; }
+      .logo-sub { font-size:7px; letter-spacing:2.4px; }
+      .burger { display:flex; margin-left:auto; flex-shrink:0; }
+      .menu {
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        padding:20px 5% 24px;
+        background:var(--navy);
+        border-bottom:3px solid var(--yellow);
+        box-shadow:0 12px 22px rgba(0,0,0,.2);
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+      }
+      .menu.open { display:flex; }
+      .menu > a:not(.btn) { padding:12px 4px; font-size:15px; }
+      .menu .btn { margin-top:12px; }
+      .hero { padding:65px 0 60px; }
+      .hero-copy { font-size:16px; }
+      .grid3 { grid-template-columns:1fr; }
+      .model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .foot { grid-template-columns:1fr 1fr; }
+      .foot > div:last-child { grid-column:auto; }
+    }
+
+    @media(max-width:480px) {
+      .wrap { width:90%; }
+      .hero h1 { letter-spacing:-1.3px; }
+      .hero-btns { flex-direction:column; align-items:stretch; }
+      .hero-btns .btn { width:100%; }
+      .hero-points { gap:8px; }
+      .hero-point { font-size:11px; padding:8px 11px; }
+      section { padding:59px 0; }
+      .grid4,.model-grid,.foot { grid-template-columns:1fr; }
+      .foot > div:last-child { grid-column:auto; }
+      .card { padding:22px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition:none !important; }
+    }
+  </style>
 </head>
+
 <body>
-
-<header class="site-header">
-  <a class="brand" href="index.html" aria-label="GenAxiom Network home">
-    <span class="brand-logo">
-      <svg class="brand-symbol" viewBox="0 0 200 170" fill="none" aria-hidden="true">
-        <path d="M100 8 L122 32 L108 32 L108 58 L92 58 L92 32 L78 32 Z" fill="#FFB800" stroke="#FFB800" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M100 70 L45 135 L155 135 Z" fill="none" stroke="#FFB800" stroke-width="10" stroke-linejoin="round"/>
-        <circle cx="100" cy="70" r="16" fill="#FFB800"/>
-        <circle cx="45" cy="135" r="16" fill="#FFB800"/>
-        <circle cx="155" cy="135" r="16" fill="#FFB800"/>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="GenAxiom Network home">
+      <svg viewBox="0 0 200 200" fill="none" role="img" aria-label="GenAxiom symbol">
+        <circle cx="100" cy="62" r="18" fill="#FFB800"/>
+        <circle cx="42" cy="150" r="18" fill="#FFB800"/>
+        <circle cx="158" cy="150" r="18" fill="#FFB800"/>
+        <path d="M100 80 L158 132 M100 80 L42 132 M60 132 L140 132" stroke="#FFB800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 58 L100 18 M84 34 L100 16 L116 34" stroke="#FFB800" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span class="brand-wordmark"><span>Gen</span><span>Λ</span><span>xiom</span></span>
-      <span class="brand-subtitle">GenAxiom Network</span>
-    </span>
-  </a>
+      <span>
+        <span class="logo-main">Gen<span class="accent">A</span>xiom</span>
+        <span class="logo-sub" style="display:block">GENAXIOM NETWORK</span>
+      </span>
+    </a>
 
-  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
-    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 5h16M4 12h16M4 19h16"/>
-    </svg>
-    <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M18 6 6 18M6 6l12 12"/>
-    </svg>
-  </button>
+    <button class="burger" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainMenu">
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 5h16M4 12h16M4 19h16"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
 
-  <nav class="main-nav" id="mainNav">
-    <a href="#about">About</a>
-    <a href="#market">Our Marketplace</a>
-    <a href="#how-it-works">How It Works</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <a class="header-whatsapp" href="https://wa.me/263783278533" target="_blank" rel="noopener">
-    WhatsApp Us
-  </a>
+    <nav class="menu" id="mainMenu" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#divisions">Our Divisions</a>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/263783278533" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">WhatsApp Us</a>
+    </nav>
+  </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">GENAXIOM NETWORK · ZIMBABWE</p>
-      <h1>Connecting Youth to <span>Enterprise.</span></h1>
-      <p class="hero-intro">
-        We connect people, skills and businesses to practical opportunities
-        through enterprise development, agriculture and meaningful employment.
-      </p>
-      <div class="hero-actions">
-        <a class="button button-yellow" href="#market">Explore Marketplace</a>
-        <a class="button button-outline" href="https://wa.me/263783278533" target="_blank" rel="noopener">
-          Contact us on WhatsApp
-        </a>
+    <div class="wrap">
+      <svg class="hero-mark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="62" r="18" fill="#FFB800"/>
+        <circle cx="42" cy="150" r="18" fill="#FFB800"/>
+        <circle cx="158" cy="150" r="18" fill="#FFB800"/>
+        <path d="M100 80 L158 132 M100 80 L42 132 M60 132 L140 132" stroke="#FFB800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 58 L100 18 M84 34 L100 16 L116 34" stroke="#FFB800" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="eyebrow">GENAXIOM NETWORK</div>
+      <h1>Connecting Youth to<br><span>Enterprise.</span></h1>
+      <p class="hero-copy">Building opportunities through skills, business, agriculture and meaningful employment.</p>
+      <div class="hero-btns">
+        <a href="#marketplace" class="btn btn-yellow">Explore Our Marketplace <span aria-hidden="true">→</span></a>
+        <a href="https://wa.me/263783278533" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Contact us on WhatsApp</a>
       </div>
-      <p class="hero-note">One Network. One Marketplace. More Opportunities.</p>
-    </div>
-
-    <div class="hero-art" aria-label="GenAxiom enterprise network graphic">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="hero-emblem">
-        <svg viewBox="0 0 120 120" role="img" aria-label="GenAxiom upward network symbol">
-          <path d="M60 8 L108 96 H12 Z" fill="none" stroke="#FFBB00" stroke-width="5"/>
-          <path d="M60 78 V34 M43 51 L60 34 L77 51" fill="none" stroke="#FFBB00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="60" cy="8" r="5" fill="#FFBB00"/>
-          <circle cx="12" cy="96" r="5" fill="#FFBB00"/>
-          <circle cx="108" cy="96" r="5" fill="#FFBB00"/>
-        </svg>
-        <strong>GENAXIOM</strong>
-        <small>CONNECTING YOUTH TO ENTERPRISE</small>
+      <div class="hero-points">
+        <div class="hero-point"><span>●</span> TRAIN</div>
+        <div class="hero-point"><span>●</span> BUILD</div>
+        <div class="hero-point"><span>●</span> EMPLOY</div>
+        <div class="hero-point"><span>●</span> CONTRACT</div>
+        <div class="hero-point"><span>●</span> SCALE</div>
       </div>
-      <div class="floating-label label-top">TRAIN</div>
-      <div class="floating-label label-right">BUILD</div>
-      <div class="floating-label label-bottom">SCALE</div>
     </div>
   </section>
 
-  <section class="stats-strip" aria-label="GenAxiom at a glance">
-    <div class="stat"><strong>5</strong><span>Steps to Enterprise</span></div>
-    <div class="stat"><strong>3</strong><span>Featured Market Categories</span></div>
-    <div class="stat"><strong>1</strong><span>Connected Network</span></div>
-    <div class="stat"><strong>ZW</strong><span>Zimbabwe Based</span></div>
-  </section>
+  <section id="about">
+    <div class="wrap">
+      <div class="kicker">WHO WE ARE</div>
+      <h2>One network. Multiple<br>opportunities.</h2>
+      <p class="lead">GenAxiom Network is a Zimbabwe-based youth enterprise network creating practical pathways into skills, business, agriculture, work and entrepreneurship.</p>
 
-  <section id="about" class="section about-section">
-    <div class="section-heading">
-      <p class="eyebrow">WHO WE ARE</p>
-      <h2>One network. <span>Multiple opportunities.</span></h2>
-      <p>
-        GenAxiom Network is a Zimbabwe-based youth enterprise network focused
-        on connecting people, skills and businesses to practical economic opportunities.
-      </p>
-    </div>
-
-    <div class="about-grid">
-      <article class="info-card">
-        <div class="card-icon">✦</div>
-        <h3>Skills Development</h3>
-        <p>Practical training that helps people build useful skills and become work-ready.</p>
-      </article>
-      <article class="info-card">
-        <div class="card-icon">⌂</div>
-        <h3>Farming & Agribusiness</h3>
-        <p>Connecting agricultural buyers, suppliers and enterprise opportunities.</p>
-      </article>
-      <article class="info-card">
-        <div class="card-icon">▦</div>
-        <h3>Construction & Real Estate</h3>
-        <p>Building connections across property, construction and related services.</p>
-      </article>
-      <article class="info-card">
-        <div class="card-icon">✧</div>
-        <h3>Marketing & Digital Media</h3>
-        <p>Helping businesses communicate, promote and grow their presence.</p>
-      </article>
-      <article class="info-card">
-        <div class="card-icon">◎</div>
-        <h3>HR & Employment</h3>
-        <p>Connecting people, teams and businesses with work opportunities.</p>
-      </article>
-      <article class="info-card">
-        <div class="card-icon">↗</div>
-        <h3>Cleaning & Support Services</h3>
-        <p>Organising reliable service teams for homes, businesses and institutions.</p>
-      </article>
+      <div class="grid4">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎓</div>
+          <h3>Skills Development</h3>
+          <p>Training, practical skills development and pathways that help young people prepare for enterprise and employment.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">💼</div>
+          <h3>Business Building</h3>
+          <p>Connecting emerging entrepreneurs to opportunities, customers, business support and markets.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌱</div>
+          <h3>Agribusiness</h3>
+          <p>Building connections across farming, agricultural inputs, livestock, poultry and produce markets.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">👥</div>
+          <h3>Employment</h3>
+          <p>Creating pathways to jobs, recruitment opportunities, contracts and practical work experience.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="how-it-works" class="how-section">
-    <div class="section-heading">
-      <p class="eyebrow">OUR MODEL</p>
-      <h2>From potential to <span>opportunity.</span></h2>
-      <p>Our approach is built around five connected stages.</p>
-    </div>
+  <section id="divisions" class="grey">
+    <div class="wrap">
+      <div class="kicker">OUR AREAS OF OPERATION</div>
+      <h2>Different industries.<br>One connected network.</h2>
+      <p class="lead">Our divisions work together to connect people, skills, suppliers, businesses and opportunities.</p>
 
-    <div class="process-grid">
-      <article><span>01</span><h3>Train</h3><p>Develop practical skills and capabilities.</p></article>
-      <article><span>02</span><h3>Build</h3><p>Support enterprise development and growth.</p></article>
-      <article><span>03</span><h3>Employ</h3><p>Connect people to work opportunities.</p></article>
-      <article><span>04</span><h3>Contract</h3><p>Connect capable teams with projects.</p></article>
-      <article><span>05</span><h3>Scale</h3><p>Help businesses grow sustainably.</p></article>
+      <div class="grid3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📚</div>
+          <h3>Training & Skills Development</h3>
+          <p>Skills training, mentorship, practical learning and workforce preparation.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌾</div>
+          <h3>Farming & Agribusiness</h3>
+          <p>Poultry, livestock, crop production, agricultural inputs and market connections.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🏗️</div>
+          <h3>Construction & Real Estate</h3>
+          <p>Property-related services, construction opportunities and project partnerships.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📱</div>
+          <h3>Marketing, Digital & Media</h3>
+          <p>Digital marketing, creative services, brand promotion and media support.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🤝</div>
+          <h3>HR, Recruitment & Jobs</h3>
+          <p>Connecting employers and job seekers through recruitment and work opportunities.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🧹</div>
+          <h3>Cleaning & Support Services</h3>
+          <p>Cleaning, janitorial and facilities support services for homes and businesses.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="market" class="market-section">
-    <div class="section-heading">
-      <p class="eyebrow">GENAXIOM MARKET</p>
-      <h2>A marketplace for <span>agriculture.</span></h2>
-      <p>
-        Discover agricultural product categories and connect with the
-        developing GenAxiom supplier network.
-      </p>
+  <section id="marketplace">
+    <div class="wrap">
+      <div class="kicker">GENAXIOM MARKET</div>
+      <h2>A marketplace built<br>around opportunity.</h2>
+      <p class="lead">Our marketplace is being developed to connect buyers and suppliers across Zimbabwe's agricultural and related sectors.</p>
+
+      <div class="grid3">
+        <article class="card market-card">
+          <span class="market-tag">POULTRY</span>
+          <div class="card-icon" aria-hidden="true">🐔</div>
+          <h3>Chicken & Poultry</h3>
+          <p>Connecting poultry buyers with suppliers of live birds, dressed chicken and poultry products.</p>
+          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20would%20like%20to%20enquire%20about%20poultry." target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Make an Enquiry</a>
+        </article>
+        <article class="card market-card">
+          <span class="market-tag">AGRICULTURE</span>
+          <div class="card-icon" aria-hidden="true">🌽</div>
+          <h3>Feeds, Seeds & Inputs</h3>
+          <p>Explore opportunities involving animal feeds, seeds, fertilisers and other farming inputs.</p>
+          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20would%20like%20to%20enquire%20about%20agricultural%20inputs." target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Make an Enquiry</a>
+        </article>
+        <article class="card market-card">
+          <span class="market-tag">FARM PRODUCE</span>
+          <div class="card-icon" aria-hidden="true">🥚</div>
+          <h3>Eggs & Fresh Produce</h3>
+          <p>Building connections between producers, suppliers, retailers and institutional buyers.</p>
+          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20would%20like%20to%20enquire%20about%20farm%20produce." target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Make an Enquiry</a>
+        </article>
+      </div>
+      <p style="margin-top:20px;color:#64748B;font-size:13px">Product availability, supplier participation and ordering arrangements are confirmed directly with GenAxiom.</p>
     </div>
-
-    <div class="product-grid">
-      <article class="product-card">
-        <img src="https://nfstockfeeds.co.zw/img/200x280/brolr2.jpg"
-             alt="Representative broiler feed product photograph" loading="lazy">
-        <div class="product-info">
-          <span class="product-tag">POULTRY FEED</span>
-          <h3>Broiler Feed</h3>
-          <p>Feed options for broiler production at different growth stages.</p>
-          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20am%20interested%20in%20broiler%20feed." target="_blank" rel="noopener">Enquire on WhatsApp →</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <img src="https://images.squarespace-cdn.com/content/v1/6915627a09dbd04e7abc1fea/c742eab0-50b8-41fd-a06a-3f6f4a0028cc/Chicken%2BLayer.png"
-             alt="Representative layers pellets feed bag photograph" loading="lazy">
-        <div class="product-info">
-          <span class="product-tag">POULTRY FEED</span>
-          <h3>Layers Pellets</h3>
-          <p>Feed category for poultry farmers raising egg-producing birds.</p>
-          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20am%20interested%20in%20layers%20pellets." target="_blank" rel="noopener">Enquire on WhatsApp →</a>
-        </div>
-      </article>
-
-      <article class="product-card">
-        <img src="https://hitechhatchery.com/images/day%20old%201.jpg"
-             alt="Representative photograph of day-old yellow chicks" loading="lazy">
-        <div class="product-info">
-          <span class="product-tag">POULTRY</span>
-          <h3>Day-Old Chicks</h3>
-          <p>Explore the day-old chick category for poultry production.</p>
-          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20am%20interested%20in%20day-old%20chicks." target="_blank" rel="noopener">Enquire on WhatsApp →</a>
-        </div>
-      </article>
-    </div>
-
-    <p class="market-disclaimer">
-      Product photographs are illustrative. Product availability, suppliers and prices
-      must be confirmed before an order is placed. GenAxiom Market services are being
-      introduced progressively.
-    </p>
   </section>
 
-  <section id="contact" class="contact-section">
-    <p class="eyebrow">LET'S CONNECT</p>
-    <h2>Have an opportunity in mind?</h2>
-    <p>Talk to GenAxiom Network about business enquiries, partnerships and opportunities.</p>
-    <a class="button button-yellow" href="https://wa.me/263783278533" target="_blank" rel="noopener">
-      Chat with us on WhatsApp
-    </a>
-    <p class="contact-number">+263 78 327 8533</p>
+  <section id="how" class="grey">
+    <div class="wrap center">
+      <div class="kicker">THE GENAXIOM MODEL</div>
+      <h2>From potential to enterprise.</h2>
+      <p class="lead">A connected pathway designed to help young people develop skills, build businesses and access opportunities.</p>
+
+      <div class="model-grid">
+        <article class="model-step">
+          <div class="model-number">1</div>
+          <h3>TRAIN</h3>
+          <p>Develop practical skills and knowledge.</p>
+        </article>
+        <article class="model-step">
+          <div class="model-number">2</div>
+          <h3>BUILD</h3>
+          <p>Turn skills and ideas into businesses.</p>
+        </article>
+        <article class="model-step">
+          <div class="model-number">3</div>
+          <h3>EMPLOY</h3>
+          <p>Create pathways into meaningful work.</p>
+        </article>
+        <article class="model-step">
+          <div class="model-number">4</div>
+          <h3>CONTRACT</h3>
+          <p>Connect capable teams to opportunities.</p>
+        </article>
+        <article class="model-step">
+          <div class="model-number">5</div>
+          <h3>SCALE</h3>
+          <p>Grow businesses and expand impact.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="callout" id="contact">
+    <div class="wrap">
+      <div class="kicker">GET IN TOUCH</div>
+      <h2>Ready to connect with the network?</h2>
+      <p class="lead">Whether you are a young entrepreneur, supplier, customer, employer or potential partner, let's explore what we can build together.</p>
+      <a href="https://wa.me/263783278533" target="_blank" rel="noopener noreferrer" class="btn btn-green">Chat with GenAxiom on WhatsApp</a>
+      <p style="margin-top:15px;font-size:13px;color:#64748B">GenAxiom Support: +263 78 327 8533</p>
+    </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <p>© 2026 GenAxiom Network. All rights reserved.</p>
-  <div>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo footer-logo" aria-label="GenAxiom Network home">
+          <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="62" r="18" fill="#FFB800"/>
+            <circle cx="42" cy="150" r="18" fill="#FFB800"/>
+            <circle cx="158" cy="150" r="18" fill="#FFB800"/>
+            <path d="M100 80 L158 132 M100 80 L42 132 M60 132 L140 132" stroke="#FFB800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 58 L100 18 M84 34 L100 16 L116 34" stroke="#FFB800" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>
+            <span class="logo-main" style="font-size:22px">Gen<span class="accent">A</span>xiom</span>
+            <span class="logo-sub" style="display:block">GENAXIOM NETWORK</span>
+          </span>
+        </a>
+        <p>Connecting Youth to Enterprise. A Zimbabwe-based youth enterprise network.</p>
+      </div>
+
+      <div>
+        <h4>Network</h4>
+        <a href="#about">About Us</a>
+        <a href="#divisions">Our Divisions</a>
+        <a href="#how">Our Model</a>
+      </div>
+
+      <div>
+        <h4>Marketplace</h4>
+        <a href="#marketplace">Poultry</a>
+        <a href="#marketplace">Feeds & Inputs</a>
+        <a href="#marketplace">Eggs & Produce</a>
+      </div>
+
+      <div>
+        <h4>Contact & Legal</h4>
+        <a href="https://wa.me/263783278533" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+        <a href="#contact">Harare, Zimbabwe</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+    </div>
+
+    <div class="copy">© 2026 GenAxiom Network. All rights reserved. Made in Zimbabwe.</div>
   </div>
 </footer>
 
 <script>
   const menuToggle = document.getElementById('menuToggle');
-  const mainNav = document.getElementById('mainNav');
+  const mainMenu = document.getElementById('mainMenu');
+
+  function closeMenu() {
+    mainMenu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  }
 
   menuToggle.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('nav-open');
+    const isOpen = mainMenu.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
   });
 
-  mainNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('nav-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation menu');
-    });
+  mainMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 720) closeMenu();
   });
 </script>
-
 </body>
 </html>
