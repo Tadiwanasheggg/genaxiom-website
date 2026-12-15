@@ -3,60 +3,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GenAxiom Network connects youth to enterprise through agriculture, skills development, construction, marketing and employment opportunities.">
+  <meta name="theme-color" content="#0D1F3A">
+  <meta name="description" content="GenAxiom Network connects youth to enterprise through skills, agriculture, construction, marketing and employment opportunities across Zimbabwe.">
   <title>GenAxiom Network | Connecting Youth to Enterprise</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">Gen<span>Axiom</span></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#market">Our Marketplace</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="symbol">▲</div>
-      <p class="eyebrow">GENAXIOM NETWORK</p>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="GenAxiom home">
+    <svg class="brand-symbol" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 3 L45 41 H3 Z" fill="none" stroke="#FFBB00" stroke-width="3.5"/>
+      <path d="M24 31 V14 M17 21 L24 14 L31 21" fill="none" stroke="#FFBB00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Gen<span class="brand-yellow">Axiom</span></span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="#about">About</a>
+    <a href="#market">Our Marketplace</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a class="header-whatsapp" href="https://wa.me/263783278533" target="_blank" rel="noopener">
+    WhatsApp Us
+  </a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">GENAXIOM NETWORK · ZIMBABWE</p>
       <h1>Connecting Youth to <span>Enterprise.</span></h1>
-      <p class="intro">Building opportunities through skills, business, agriculture and meaningful employment.</p>
-      <a class="button" href="https://wa.me/263783278533">Contact us on WhatsApp</a>
-    </section>
-
-    <section id="about">
-      <p class="eyebrow">WHO WE ARE</p>
-      <h2>One network. Multiple opportunities.</h2>
-      <p>GenAxiom Network is a Zimbabwe-based youth enterprise network focused on connecting people, skills and businesses to practical economic opportunities.</p>
-      <div class="steps">
-        <div><strong>01</strong><h3>Train</h3><p>Develop practical skills and capabilities.</p></div>
-        <div><strong>02</strong><h3>Build</h3><p>Support enterprise development and growth.</p></div>
-        <div><strong>03</strong><h3>Employ</h3><p>Connect people to work opportunities.</p></div>
-        <div><strong>04</strong><h3>Contract</h3><p>Connect capable teams with opportunities.</p></div>
-        <div><strong>05</strong><h3>Scale</h3><p>Help businesses grow sustainably.</p></div>
+      <p class="hero-intro">
+        We connect people, skills and businesses to practical opportunities
+        through enterprise development, agriculture and meaningful employment.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-yellow" href="#market">Explore Marketplace</a>
+        <a class="button button-outline" href="https://wa.me/263783278533" target="_blank" rel="noopener">
+          Contact us on WhatsApp
+        </a>
       </div>
-    </section>
+      <p class="hero-note">One Network. One Marketplace. More Opportunities.</p>
+    </div>
 
-    <section id="market" class="market">
+    <div class="hero-art" aria-label="GenAxiom enterprise network graphic">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="hero-emblem">
+        <svg viewBox="0 0 120 120" role="img" aria-label="GenAxiom upward network symbol">
+          <path d="M60 8 L108 96 H12 Z" fill="none" stroke="#FFBB00" stroke-width="5"/>
+          <path d="M60 78 V34 M43 51 L60 34 L77 51" fill="none" stroke="#FFBB00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="8" r="5" fill="#FFBB00"/>
+          <circle cx="12" cy="96" r="5" fill="#FFBB00"/>
+          <circle cx="108" cy="96" r="5" fill="#FFBB00"/>
+        </svg>
+        <strong>GENAXIOM</strong>
+        <small>CONNECTING YOUTH TO ENTERPRISE</small>
+      </div>
+      <div class="floating-label label-top">TRAIN</div>
+      <div class="floating-label label-right">BUILD</div>
+      <div class="floating-label label-bottom">SCALE</div>
+    </div>
+  </section>
+
+  <section class="stats-strip" aria-label="GenAxiom at a glance">
+    <div class="stat"><strong>5</strong><span>Steps to Enterprise</span></div>
+    <div class="stat"><strong>3</strong><span>Featured Market Categories</span></div>
+    <div class="stat"><strong>1</strong><span>Connected Network</span></div>
+    <div class="stat"><strong>ZW</strong><span>Zimbabwe Based</span></div>
+  </section>
+
+  <section id="about" class="section about-section">
+    <div class="section-heading">
+      <p class="eyebrow">WHO WE ARE</p>
+      <h2>One network. <span>Multiple opportunities.</span></h2>
+      <p>
+        GenAxiom Network is a Zimbabwe-based youth enterprise network focused
+        on connecting people, skills and businesses to practical economic opportunities.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <article class="info-card">
+        <div class="card-icon">✦</div>
+        <h3>Skills Development</h3>
+        <p>Practical training that helps people build useful skills and become work-ready.</p>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">⌂</div>
+        <h3>Farming & Agribusiness</h3>
+        <p>Connecting agricultural buyers, suppliers and enterprise opportunities.</p>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">▦</div>
+        <h3>Construction & Real Estate</h3>
+        <p>Building connections across property, construction and related services.</p>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">✧</div>
+        <h3>Marketing & Digital Media</h3>
+        <p>Helping businesses communicate, promote and grow their presence.</p>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">◎</div>
+        <h3>HR & Employment</h3>
+        <p>Connecting people, teams and businesses with work opportunities.</p>
+      </article>
+      <article class="info-card">
+        <div class="card-icon">↗</div>
+        <h3>Cleaning & Support Services</h3>
+        <p>Organising reliable service teams for homes, businesses and institutions.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="how-section">
+    <div class="section-heading">
+      <p class="eyebrow">OUR MODEL</p>
+      <h2>From potential to <span>opportunity.</span></h2>
+      <p>Our approach is built around five connected stages.</p>
+    </div>
+
+    <div class="process-grid">
+      <article><span>01</span><h3>Train</h3><p>Develop practical skills and capabilities.</p></article>
+      <article><span>02</span><h3>Build</h3><p>Support enterprise development and growth.</p></article>
+      <article><span>03</span><h3>Employ</h3><p>Connect people to work opportunities.</p></article>
+      <article><span>04</span><h3>Contract</h3><p>Connect capable teams with projects.</p></article>
+      <article><span>05</span><h3>Scale</h3><p>Help businesses grow sustainably.</p></article>
+    </div>
+  </section>
+
+  <section id="market" class="market-section">
+    <div class="section-heading">
       <p class="eyebrow">GENAXIOM MARKET</p>
-      <h2>A marketplace for agriculture.</h2>
-      <p>GenAxiom Market is being developed to connect buyers and suppliers of agricultural products, poultry, livestock, seeds, feeds and farming equipment across Zimbabwe.</p>
-      <p class="note">Marketplace services and features may be introduced progressively.</p>
-    </section>
+      <h2>A marketplace for <span>agriculture.</span></h2>
+      <p>
+        Discover agricultural product categories and connect with the
+        developing GenAxiom supplier network.
+      </p>
+    </div>
 
-    <section id="contact">
-      <p class="eyebrow">GET IN TOUCH</p>
-      <h2>Let's connect.</h2>
-      <p>For business enquiries and general information, contact GenAxiom Network.</p>
-      <a class="button" href="https://wa.me/263783278533">WhatsApp: +263 78 327 8533</a>
-    </section>
-  </main>
+    <div class="product-grid">
+      <article class="product-card">
+        <img src="https://nfstockfeeds.co.zw/img/200x280/brolr2.jpg"
+             alt="Representative broiler feed product photograph" loading="lazy">
+        <div class="product-info">
+          <span class="product-tag">POULTRY FEED</span>
+          <h3>Broiler Feed</h3>
+          <p>Feed options for broiler production at different growth stages.</p>
+          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20am%20interested%20in%20broiler%20feed." target="_blank" rel="noopener">Enquire on WhatsApp →</a>
+        </div>
+      </article>
 
-  <footer>
-    <p>© 2026 GenAxiom Network. All rights reserved.</p>
-    <div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
-  </footer>
+      <article class="product-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/6915627a09dbd04e7abc1fea/c742eab0-50b8-41fd-a06a-3f6f4a0028cc/Chicken%2BLayer.png"
+             alt="Representative layers pellets feed bag photograph" loading="lazy">
+        <div class="product-info">
+          <span class="product-tag">POULTRY FEED</span>
+          <h3>Layers Pellets</h3>
+          <p>Feed category for poultry farmers raising egg-producing birds.</p>
+          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20am%20interested%20in%20layers%20pellets." target="_blank" rel="noopener">Enquire on WhatsApp →</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://hitechhatchery.com/images/day%20old%201.jpg"
+             alt="Representative photograph of day-old yellow chicks" loading="lazy">
+        <div class="product-info">
+          <span class="product-tag">POULTRY</span>
+          <h3>Day-Old Chicks</h3>
+          <p>Explore the day-old chick category for poultry production.</p>
+          <a href="https://wa.me/263783278533?text=Hello%20GenAxiom%2C%20I%20am%20interested%20in%20day-old%20chicks." target="_blank" rel="noopener">Enquire on WhatsApp →</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="market-disclaimer">
+      Product photographs are illustrative. Product availability, suppliers and prices
+      must be confirmed before an order is placed. GenAxiom Market services are being
+      introduced progressively.
+    </p>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <p class="eyebrow">LET'S CONNECT</p>
+    <h2>Have an opportunity in mind?</h2>
+    <p>Talk to GenAxiom Network about business enquiries, partnerships and opportunities.</p>
+    <a class="button button-yellow" href="https://wa.me/263783278533" target="_blank" rel="noopener">
+      Chat with us on WhatsApp
+    </a>
+    <p class="contact-number">+263 78 327 8533</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 GenAxiom Network. All rights reserved.</p>
+  <div>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('nav-open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('nav-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    });
+  });
+</script>
+
 </body>
 </html>
