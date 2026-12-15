@@ -766,3 +766,66 @@ h1 span,
     letter-spacing: 0.8px;
   }
 }
+
+/* Exact original vertical GenAxiom logo */
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 3px;
+}
+
+.brand-symbol {
+  width: 62px;
+  height: 53px;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  color: #0B1F4A;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1;
+  margin-top: 5px;
+  letter-spacing: -0.7px;
+}
+
+.brand-subtitle {
+  color: #0B1F4A;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 1.26px;
+  margin-top: 4px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .brand-logo {
+    padding: 3px 7px;
+  }
+
+  .brand-symbol {
+    width: 48px;
+    height: 41px;
+  }
+
+  .brand-wordmark {
+    font-size: 18px;
+  }
+
+  .brand-subtitle {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}
